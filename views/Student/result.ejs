@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Your Marksheet</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+    <div class="container">
+        <div class="marksheet">
+            <h2>Report Card</h2>
+            <hr>
+            <div class="student-info">
+                <p><strong>Name:</strong> <%= student.name %></p>
+                <p><strong>Roll No:</strong> <%= student.roll_no %></p>
+            </div>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Subject</th>
+                        <th>Marks Obtained</th>
+                        <th>Max Marks</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <% student.marks.forEach(m => { %>
+                    <tr>
+                        <td><%= m.subject %></td>
+                        <td><%= m.score %></td>
+                        <td>100</td>
+                    </tr>
+                    <% }) %>
+                </tbody>
+            </table>
+
+            <div class="result-summary">
+                <p><strong>Total Marks:</strong> <%= total %></p>
+                <p><strong>Percentage:</strong> <%= per %>%</p>
+                <p><strong>Grade:</strong> <span class="grade-badge"><%= per >= 50 ? (per >= 75 ? (per >= 90 ? 'A' : 'B') : 'C') : 'F' %></span></p>
+            </div>
+            <br>
+            <a href="/student/search" class="btn">Search Again</a>
+        </div>
+    </div>
+</body>
+</html>
